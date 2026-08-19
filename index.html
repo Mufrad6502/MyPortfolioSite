@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mufrad Mustahsin — QA Engineer & Test Automation Specialist</title>
+<meta name="description" content="Portfolio of Mufrad Mustahsin, Software QA Engineer specializing in manual and automated testing, Playwright, API testing, and CI/CD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d0c;
+    --surface:#121613;
+    --surface-2:#171c19;
+    --border:#232a26;
+    --text:#eef2ef;
+    --muted:#8b978f;
+    --accent:#5cffa3;
+    --accent-dim:#2f6b4c;
+    --fail:#ff6a5c;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px;}
+  ::selection{background:var(--accent);color:#06110a;}
+
+  /* subtle grid backdrop */
+  .grid-bg{
+    position:fixed;inset:0;z-index:-1;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.25;
+    mask-image:radial-gradient(ellipse 80% 50% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,13,12,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;max-width:1100px;margin:0 auto;
+  }
+  .logo{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:0.5px;
+    display:flex;align-items:center;gap:8px;}
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 8px var(--accent);}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted);}
+  .nav-links a:hover{color:var(--text);}
+  .status-pill{
+    display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;
+    color:var(--accent);border:1px solid var(--accent-dim);padding:6px 12px;border-radius:20px;
+    white-space:nowrap;
+  }
+  .status-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+  .nav-mobile-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);
+    padding:8px 10px;border-radius:6px;font-family:var(--mono);cursor:pointer;}
+
+  /* HERO */
+  .hero{padding:100px 0 70px;}
+  .eyebrow{
+    font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:1.5px;
+    display:flex;align-items:center;gap:10px;margin-bottom:24px;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--accent);}
+  h1{
+    font-family:var(--display);font-size:clamp(38px,6vw,68px);font-weight:600;
+    line-height:1.05;letter-spacing:-1.5px;max-width:820px;
+  }
+  h1 em{font-style:normal;color:var(--accent);}
+  .hero-sub{margin-top:24px;font-size:18px;color:var(--muted);max-width:560px;}
+  .hero-cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);font-size:14px;padding:13px 22px;border-radius:8px;
+    display:inline-flex;align-items:center;gap:8px;transition:all .2s ease;
+  }
+  .btn-primary{background:var(--accent);color:#06110a;font-weight:600;}
+  .btn-primary:hover{background:#7bffb8;transform:translateY(-1px);}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent-dim);color:var(--accent);}
+
+  /* terminal stat block */
+  .terminal{
+    margin-top:56px;background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;overflow:hidden;
+  }
+  .terminal-head{
+    display:flex;align-items:center;gap:8px;padding:12px 16px;
+    border-bottom:1px solid var(--border);background:var(--surface-2);
+  }
+  .terminal-head span{width:10px;height:10px;border-radius:50%;background:var(--border);}
+  .terminal-head .cmd{margin-left:10px;font-family:var(--mono);font-size:12px;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .stat-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);
+  }
+  .stat{
+    padding:22px 18px;border-right:1px solid var(--border);border-top:1px solid var(--border);
+    min-width:0;
+  }
+  .stat:nth-child(4){border-right:none;}
+  .stat .num{font-family:var(--display);font-size:26px;font-weight:600;color:var(--accent);
+    white-space:nowrap;}
+  .stat .lbl{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:6px;
+    line-height:1.4;}
+
+  /* SECTION shared */
+  section{padding:90px 0;border-top:1px solid var(--border);}
+  .section-head{margin-bottom:48px;}
+  .section-tag{
+    font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:1.5px;
+    display:block;margin-bottom:14px;
+  }
+  .section-title{
+    font-family:var(--display);font-size:clamp(26px,3.4vw,38px);font-weight:600;
+    letter-spacing:-0.5px;max-width:640px;
+  }
+  .section-desc{color:var(--muted);margin-top:14px;max-width:560px;font-size:15.5px;}
+
+  /* EXPERIENCE timeline */
+  .timeline{display:flex;flex-direction:column;}
+  .tl-item{
+    display:grid;grid-template-columns:170px 1fr;gap:28px;
+    padding:32px 0;border-top:1px solid var(--border);
+  }
+  .tl-item:first-child{border-top:1px solid var(--border);}
+  .tl-date{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:4px;}
+  .tl-loc{display:block;margin-top:6px;color:var(--text);opacity:0.55;font-size:12px;}
+  .tl-body .status{
+    display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;
+    color:var(--accent);border:1px solid var(--accent-dim);padding:3px 9px;border-radius:20px;
+    margin-bottom:12px;
+  }
+  .tl-body .status.current{color:#ffd166;border-color:#5a4a1f;}
+  .tl-body .status.current .dot{background:#ffd166;}
+  .tl-body .status .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);}
+  .tl-role{font-family:var(--display);font-size:20px;font-weight:600;}
+  .tl-company{color:var(--muted);font-size:14.5px;margin-top:2px;}
+  .tl-bullets{margin-top:14px;list-style:none;}
+  .tl-bullets li{
+    position:relative;padding-left:20px;margin-bottom:8px;font-size:14.5px;color:#c4cbc6;
+  }
+  .tl-bullets li::before{
+    content:'›';position:absolute;left:0;color:var(--accent);font-family:var(--mono);
+  }
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  .skill-block{background:var(--surface);padding:26px;}
+  .skill-block h3{
+    font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:1px;
+    margin-bottom:16px;
+  }
+  .skill-block h3::before{content:'// ';color:var(--accent-dim);}
+  .tag-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:var(--mono);font-size:12.5px;color:#c4cbc6;background:var(--surface-2);
+    border:1px solid var(--border);padding:6px 10px;border-radius:6px;
+  }
+
+  /* CERTS */
+  .cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;}
+  .cert-item{
+    display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);
+    font-size:14.5px;
+  }
+  .cert-item svg{flex-shrink:0;margin-top:2px;color:var(--accent);}
+  .cert-name{color:var(--text);}
+  .cert-issuer{color:var(--muted);font-family:var(--mono);font-size:12px;display:block;margin-top:2px;}
+
+  /* EDUCATION */
+  .edu-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:32px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;
+  }
+  .edu-degree{font-family:var(--display);font-size:22px;font-weight:600;}
+  .edu-school{color:var(--muted);margin-top:6px;}
+  .edu-date{font-family:var(--mono);font-size:13px;color:var(--accent);border:1px solid var(--accent-dim);
+    padding:6px 14px;border-radius:20px;white-space:nowrap;}
+
+  /* CONTACT */
+  .contact-wrap{text-align:left;}
+  .contact-title{
+    font-family:var(--display);font-size:clamp(30px,5vw,50px);font-weight:600;
+    letter-spacing:-1px;max-width:640px;
+  }
+  .contact-links{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap;}
+  footer{
+    border-top:1px solid var(--border);padding:28px 0;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  }
+  .footer-meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);}
+  .social-icons{display:flex;gap:16px;}
+  .social-icons a{
+    width:38px;height:38px;border:1px solid var(--border);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.2s;
+  }
+  .social-icons a:hover{color:var(--accent);border-color:var(--accent-dim);}
+
+  @media (max-width:820px){
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-right:none;}
+    .skills-grid{grid-template-columns:1fr;}
+    .cert-grid{grid-template-columns:1fr;}
+    .tl-item{grid-template-columns:1fr;gap:10px;}
+    .nav-links{display:none;}
+    .nav-mobile-toggle{display:block;}
+    .status-pill{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header>
+  <nav>
+    <a href="#top" class="logo"><span class="dot"></span>MM</a>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="status-pill"><span class="dot"></span>OPEN TO WORK</div>
+    <button class="nav-mobile-toggle" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display==='flex'?'none':'flex'">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:none;padding-top:80px;">
+    <div class="wrap">
+      <div class="eyebrow">QA ENGINEER · TEST AUTOMATION · SDET</div>
+      <h1>Quality isn't tested in. <em>It's verified.</em></h1>
+      <p class="hero-sub">I'm Mufrad Mustahsin, a QA engineer with a stellar record of collaborating with developers to ship robust, bug-free software. I analyze and improve development processes, keep teams on track for critical deadlines, and document every defect and test plan clearly across diverse teams.</p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn btn-primary">View experience →</a>
+        <a href="mailto:mufradmustahsin152@gmail.com" class="btn btn-ghost">Get in touch ↗</a>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-head">
+          <span style="background:#ff6a5c"></span><span style="background:#ffd166"></span><span style="background:var(--accent)"></span>
+          <span class="cmd">mufrad@qa:~$ career --summary</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="num">4+</div><div class="lbl">years in QA</div></div>
+          <div class="stat"><div class="num">7</div><div class="lbl">teams & roles</div></div>
+          <div class="stat"><div class="num">16</div><div class="lbl">certifications</div></div>
+          <div class="stat"><div class="num">5</div><div class="lbl">countries collaborated with</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">01 / EXPERIENCE</span>
+        <h2 class="section-title">A test log of where I've worked.</h2>
+        <p class="section-desc">From frontend development to full-stack QA — manual testing, automation, and everything that keeps a release honest.</p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date">01/2024 — Current<span class="tl-loc">Tel Aviv-Yafo</span></div>
+          <div class="tl-body">
+            <span class="status current"><span class="dot"></span>IN PROGRESS</span>
+            <div class="tl-role">Software Quality Assurance Engineer</div>
+            <div class="tl-company">rgbcode · Remote</div>
+            <ul class="tl-bullets">
+              <li>Built and maintained Playwright automation suites integrated into GitHub Actions, reducing manual regression effort and catching defects pre-deployment</li>
+              <li>Designed and executed API test coverage for REST endpoints to validate data integrity, error handling, and integration points between services</li>
+              <li>Tested end-to-end payment flows across multiple gateways (card and PayPal), covering successful transactions, failed/declined payments, retries, and edge cases in checkout logic</li>
+              <li>Validated a multi-step onboarding flow with conditional/branching logic, testing all path combinations, field validation, and state persistence across steps</li>
+              <li>Diagnosed issues in AI model deployment on WordPress, collaborating with developers to isolate root causes and confirm fixes</li>
+              <li>Managed test environments and deployment tasks, translating complex technical issues into clear updates for clients and stakeholders in agile workflow</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">02/2025 — 05/2025<span class="tl-loc">USA</span></div>
+          <div class="tl-body">
+            <span class="status"><span class="dot"></span>PASS</span>
+            <div class="tl-role">QA Automation Engineer (Contract)</div>
+            <div class="tl-company">All Generation Tech · Remote</div>
+            <ul class="tl-bullets">
+              <li>Integrated automated tests into CI/CD pipelines to support seamless, low-friction deployments</li>
+              <li>Automated a regression suite using CodeceptJS with Playwright, improving test efficiency and coverage on a large-scale project</li>
+              <li>Optimized existing test workflows, reducing manual testing effort and execution time</li>
+              <li>Conducted root cause analysis and implemented targeted script enhancements to improve test stability</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">12/2022 — 11/2023<span class="tl-loc">Toronto, Canada</span></div>
+          <div class="tl-body">
+            <span class="status"><span class="dot"></span>PASS</span>
+            <div class="tl-role">Software Quality Assurance Developer</div>
+            <div class="tl-company">Bevy Commerce (prev. Aiva Labs) · Remote</div>
+            <ul class="tl-bullets">
+              <li>Tested Shopify storefronts and e-commerce workflows extensively to ensure quality and performance standards</li>
+              <li>Validated functionality across browsers and devices using Cypress, Postman, and BrowserStack</li>
+              <li>Debugged and resolved browser compatibility issues to enhance user experience</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">09/2022 — 11/2022<span class="tl-loc">Dhaka, Bangladesh</span></div>
+          <div class="tl-body">
+            <span class="status"><span class="dot"></span>PASS</span>
+            <div class="tl-role">Junior Software Quality Assurance Engineer</div>
+            <div class="tl-company">10 Minute School · Onsite</div>
+            <ul class="tl-bullets">
+              <li>Performed manual and automated testing (Playwright) for web and mobile, iOS and Android</li>
+              <li>Developed test plans, test cases, and detailed bug reports to ensure comprehensive test coverage</li>
+              <li>Conducted API testing (Postman, Insomnia) and database testing using SQL</li>
+              <li>Collaborated with developers and product managers to clarify and validate requirements, enhancing project alignment</li>
+              <li>Supported the QA team and maintained up-to-date knowledge of testing tools and best practices</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">05/2022 — 10/2022<span class="tl-loc">Dhaka, Bangladesh</span></div>
+          <div class="tl-body">
+            <span class="status"><span class="dot"></span>PASS</span>
+            <div class="tl-role">Trainee Software Quality Assurance Engineer</div>
+            <div class="tl-company">IT Training BD</div>
+            <ul class="tl-bullets">
+              <li>Created and executed manual test cases and conducted API testing using Postman to ensure software reliability</li>
+              <li>Performed load testing with JMeter and database testing to assess system performance under varying conditions</li>
+              <li>Managed issues using JIRA to track and resolve project-related problems</li>
+              <li>Developed mobile automation tests with Appium and web automation tests with Selenium</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">05/2022 — 08/2022<span class="tl-loc">USA · Remote</span></div>
+          <div class="tl-body">
+            <span class="status"><span class="dot"></span>PASS</span>
+            <div class="tl-role">Software Quality Assurance Engineer (Intern)</div>
+            <div class="tl-company">Programming Hero · Remote</div>
+            <ul class="tl-bullets">
+              <li>Developed precise system specifications and comprehensive test plans and test cases for intellectual capital management, ensuring thorough quality assurance</li>
+              <li>Created manual test cases, managed issues using JIRA, and conducted API, exploratory, and ad hoc testing to identify critical software defects</li>
+              <li>Applied agile development practices to enhance team collaboration and project delivery</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">08/2021 — 02/2022<span class="tl-loc">Norway & Bangladesh</span></div>
+          <div class="tl-body">
+            <span class="status"><span class="dot"></span>PASS</span>
+            <div class="tl-role">Frontend Developer</div>
+            <div class="tl-company">Softwurd Ltd · Hybrid</div>
+            <ul class="tl-bullets">
+              <li>Developed web pages using vanilla HTML, JavaScript, and CSS to enhance user experience</li>
+              <li>Developed user interfaces using Tailwind CSS and Svelte within a collaborative team environment</li>
+              <li>Optimized frontend performance to meet product specifications and improve load times</li>
+              <li>Followed agile development methodology</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">02 / SKILLS</span>
+        <h2 class="section-title">The stack behind the coverage.</h2>
+        <p class="section-desc">Tools and disciplines spanning manual QA, automation, data, and delivery.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-block">
+          <h3>testing methodologies</h3>
+          <div class="tag-list">
+            <span class="tag">Testing Methodologies</span><span class="tag">Regression Testing</span>
+            <span class="tag">Cross-Browser Testing</span><span class="tag">Cross-Browser Compatibility</span>
+            <span class="tag">Manual Testing Techniques</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <h3>test automation</h3>
+          <div class="tag-list">
+            <span class="tag">Test Automation Frameworks</span><span class="tag">Automation Scripting</span>
+            <span class="tag">Playwright</span><span class="tag">Cypress</span>
+            <span class="tag">Selenium</span><span class="tag">Appium</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <h3>testing practice</h3>
+          <div class="tag-list">
+            <span class="tag">API Testing</span><span class="tag">Postman</span>
+            <span class="tag">Insomnia</span><span class="tag">Performance Testing</span>
+            <span class="tag">JMeter</span><span class="tag">K6</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <h3>frontend & platforms</h3>
+          <div class="tag-list">
+            <span class="tag">React</span><span class="tag">Svelte</span>
+            <span class="tag">HTML</span><span class="tag">CSS</span>
+            <span class="tag">JavaScript</span><span class="tag">WordPress</span>
+            <span class="tag">Shopify</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <h3>data & databases</h3>
+          <div class="tag-list">
+            <span class="tag">SQL</span><span class="tag">MySQL</span>
+            <span class="tag">PostgreSQL</span><span class="tag">Data Validation</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <h3>devops & delivery</h3>
+          <div class="tag-list">
+            <span class="tag">CI/CD</span><span class="tag">GitHub Actions</span>
+            <span class="tag">Docker Pipelines</span><span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <h3>process & tracking</h3>
+          <div class="tag-list">
+            <span class="tag">Agile Methodologies</span><span class="tag">Analytical Troubleshooting</span>
+            <span class="tag">Jira</span><span class="tag">ClickUp</span>
+            <span class="tag">Linear</span><span class="tag">TestRail</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">03 / CERTIFICATIONS</span>
+        <h2 class="section-title">Continuous learning, logged.</h2>
+        <p class="section-desc">Sixteen completed programs across testing, Python, networking, and applied data science.</p>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">Python Data Structures</span><span class="cert-issuer">Coursera</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">Programming for Everybody (Getting Started with Python)</span><span class="cert-issuer">Coursera</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">Complete TensorFlow 2 and Keras Deep Learning Bootcamp</span><span class="cert-issuer">Udemy</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">Complete Python Bootcamp: From Zero to Hero</span><span class="cert-issuer">Udemy</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">CCNA: Introduction to Networks</span><span class="cert-issuer">Cisco</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">Python for Computer Vision with OpenCV and Deep Learning</span><span class="cert-issuer">Udemy</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">Programming Essentials in Python</span><span class="cert-issuer">Python Developer</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">Network Programmability and Automation using Python</span><span class="cert-issuer">Cisco</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">Learn 3D Modeling with Blender</span><span class="cert-issuer">Arduino Community Bangladesh</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">CCNA: Switching, Routing, and Wireless Essentials</span><span class="cert-issuer">Cisco</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">CCNA: Enterprise Networking, Security, and Automation</span><span class="cert-issuer">Cisco</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">Google Data Analytics</span><span class="cert-issuer">Google</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">Crash Course on Python</span><span class="cert-issuer">Google</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">Technical Support Fundamentals</span><span class="cert-issuer">Google</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">The Complete 2021 Web Development Bootcamp</span><span class="cert-issuer">Udemy</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">Python</span><span class="cert-issuer">HackerRank</span></div>
+        </div>
+        <div class="cert-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><span class="cert-name">The Complete SQL Bootcamp: Go from Zero to Hero</span><span class="cert-issuer">Udemy</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">04 / EDUCATION</span>
+        <h2 class="section-title">Where the fundamentals started.</h2>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">BS, Electrical and Electronics Engineering</div>
+          <div class="edu-school">North South University</div>
+        </div>
+        <div class="edu-date">05/2021</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-wrap">
+      <span class="section-tag">05 / CONTACT</span>
+      <h2 class="contact-title">Let's ship something that actually works.</h2>
+      <p class="section-desc">Based in Dhaka, Bangladesh — open to remote QA and automation roles.</p>
+      <div class="contact-links">
+        <a href="mailto:mufradmustahsin152@gmail.com" class="btn btn-primary">mufradmustahsin152@gmail.com ↗</a>
+        <a href="tel:+8801684214201" class="btn btn-ghost">+880 1684 214201</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;width:100%;">
+    <div class="footer-meta">© 2026 Mufrad Mustahsin · Dhaka, Bangladesh</div>
+    <div class="social-icons">
+      <a href="mailto:mufradmustahsin152@gmail.com" aria-label="Email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4V4z" stroke="currentColor" stroke-width="1.8"/><path d="M4 6l8 7 8-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#top" aria-label="Back to top">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
